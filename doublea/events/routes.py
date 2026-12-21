@@ -12,7 +12,7 @@ events = Blueprint('events', __name__)
 @events.route('/events_management')
 def events_management():
     # Example: filtering for a specific month
-    events = Event.query.filter(Event.eventdate >= date.today()).order_by(Event.eventid)
+    events = Event.query.filter(Event.eventdate >= date.today()).order_by(Event.eventdate)
     return render_template('events_management.html', title='Events', events=events)
 
 @events.route('/events/new', methods=['GET','POST'])
