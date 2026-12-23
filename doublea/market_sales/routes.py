@@ -27,7 +27,7 @@ def get_sales():
     page = request.args.get('page', 1, type=int)
     selected_value = int(get_selected_value())
     selected_market = Market.query.get_or_404(selected_value).market
-    sales = MarketSales.query.filter_by(marketid=selected_value).order_by(MarketSales.marketdate.desc(), MarketSales.marketsalesid.desc()).paginate(page=page, per_page=10)
+    sales = MarketSales.query.filter_by(marketid=selected_value).order_by(MarketSales.marketdate.desc(), MarketSales.marketsalesid.desc()).paginate(page=page, per_page=5)
     return render_template('market_sales_by_market.html', title='Market Sales', sales=sales,selected_market=selected_market, selected_value=selected_value)
 
 @marketsales.route("/market_sales_by_market/<int:marketsales_id>/update", methods=['GET','POST'])
@@ -76,5 +76,6 @@ def get_latest_sales():
                      MarketSales.description,
                      MarketSales.amount,
                      Market.market)\
+        .where(MarketSales.amount > 0)\
         .order_by(MarketSales.marketdate.desc()).limit(5)
     return render_template('latest_sales.html', title='Latest Sales', sales=sales)

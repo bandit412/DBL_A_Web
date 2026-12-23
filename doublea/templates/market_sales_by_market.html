@@ -1,9 +1,9 @@
 {% extends "_layout.html" %}
 {% block content %}
-    <h1>Sales for: {{ selected_market }} ({{ selected_value }})</h1>
+    <h1>Sales for: {{ selected_market }}</h1>
     
     {% if sales %}
-        <p>Total Sales: {{ sales.total }}</p>
+        <p>Total Number of Sales: {{ sales.total }}</p>
         {% for sale in sales %}
                 <span class="spanbold">{{ sale.marketdate }}</span>
                 <div class="row">
@@ -24,9 +24,9 @@
         {% for page_num in sales.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
             {% if page_num %}
                 {% if sales.page == page_num %}
-                    <a class="btn btn-info mb-4 text-white" href="{{ url_for('marketsales.get_sales', page=page_num) }}">{{ page_num }}</a>
+                    <a class="btn btn-info mb-4 text-white" href="{{ url_for('marketsales.get_sales',page=page_num) }}">{{ page_num }}</a>
                 {% else %}
-                    <a class="btn btn-outline-info mb-4" href="{{ url_for('marketsales.get_sales', page=page_num) }}">{{ page_num }}</a>
+                    <a class="btn btn-outline-info mb-4" href="{{ url_for('marketsales.get_sales',page=page_num) }}">{{ page_num }}</a>
                 {% endif %}
             {% else %}
                 ...

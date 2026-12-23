@@ -27,7 +27,7 @@ def get_purchases():
     selected_value = int(get_selected_value())
     selected_store = Store.query.get_or_404(selected_value).storename
     store_location = Store.query.get_or_404(selected_value).storelocation
-    purchases = Transaction.query.filter_by(storeid=selected_value).order_by(Transaction.transactiondate.desc(), Transaction.transactionsid.desc()).paginate(page=page, per_page=10)
+    purchases = Transaction.query.filter_by(storeid=selected_value).order_by(Transaction.transactiondate.desc(), Transaction.transactionsid.desc()).paginate(page=page, per_page=5)
     return render_template('transactions_by_store.html', title='Store Transactions', purchases=purchases,selected_store=selected_store, store_location=store_location)
 
 @transactions.route('/transactions/get_latest_purchases', methods=['GET','POST'])
@@ -40,6 +40,7 @@ def get_latest_purchases():
                      Transaction.gst,
                      Store.storename,
                      Store.storelocation)\
+        .where(Transaction.storeid != 19)\
         .order_by(Transaction.transactiondate.desc()).limit(5)
     return render_template('latest_transactions.html', title='Latest Transactions', purchases=purchases)
 
