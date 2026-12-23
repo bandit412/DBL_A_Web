@@ -18,16 +18,16 @@ def market_sales():
         abort(401)
 
 def get_selected_value():
-    selected_value = request.form.get('market_select')   
+    selected_value = request.form.get('market_select')
     return int(selected_value) 
 
 
 @marketsales.route('/market_sales/get_sales', methods=['GET','POST'])
 def get_sales():
-    #page = request.args.get('page', 1, type=int)
+    page = request.args.get('page', 1, type=int)
     selected_value = int(get_selected_value())
-    selected_market = Market.query.get_or_404(selected_value)
-    sales = MarketSales.query.filter_by(marketid=selected_value).order_by(MarketSales.marketdate.desc(), MarketSales.marketsalesid.desc()) #.paginate(page=page, per_page=10)
+    selected_market = Market.query.get_or_404(selected_value).market
+    sales = MarketSales.query.filter_by(marketid=selected_value).order_by(MarketSales.marketdate.desc(), MarketSales.marketsalesid.desc()).paginate(page=page, per_page=10)
     return render_template('market_sales_by_market.html', title='Market Sales', sales=sales,selected_market=selected_market)
 
 @marketsales.route("/market_sales_by_market/<int:marketsales_id>/update", methods=['GET','POST'])

@@ -18,7 +18,7 @@ def market_management():
 def new_market():
     form = MarketForm()
     if form.validate_on_submit():
-        market_new = Market(name=form.name.data)
+        market_new = Market(market=form.name.data)
         db.session.add(market_new)
         db.session.commit()
         flash('Your Market has been created!', 'success')

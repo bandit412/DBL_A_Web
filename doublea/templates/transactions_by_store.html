@@ -1,28 +1,43 @@
 {% extends "_layout.html" %}
 {% block content %}
-    <h1>Update Selected Purchase</h1>
+    <h1>Purchases for Selected Store</h1>
     
     {% if purchases %}
-        <p>Total Purchases: {{ purchases.count() }}</p>
+        <p>Total Purchases for {{ selected_store }}: {{ purchases.total }}</p>
         {% for purchase in purchases %}
                 <span class="spanbold">{{ purchase.transactiondate }}</span>
                 <div class="row">
                     <div class="row">
-                        <div class="col-5">
+                        <div class="col-3">
                             {{ purchase.items }}
                          </div>
-                        <div class="col-3 text-end">
+                        <div class="col-2 text-end">
                             {{ purchase.amount }}
                         </div>
-                        <div class="col-3 text-end">
+                        <div class="col-2 text-end">
                             {{ purchase.gst }}
                         </div>
-                        <div class="col-4">
+                        <div class="col-2 text-end">
+                            {{ purchase.amount + purchase.gst }}
+                        </div>
+                        <div class="col-2">
                             <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{{ url_for('transactions.update_transaction', transaction_id=purchase.transactionsid) }}">Update</a>
                         </div>
                     </div>
                 </div>
   
+        {% endfor %}
+
+        {% for page_num in purchases.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+            {% if page_num %}
+                {% if purchases.page == page_num %}
+                    <a class="btn btn-info mb-4 text-white" href="{{ url_for('transactions.get_purchases', page=page_num) }}">{{ page_num }}</a>
+                {% else %}
+                    <a class="btn btn-outline-info mb-4" href="{{ url_for('transactions.get_purchases', page=page_num) }}">{{ page_num }}</a>
+                {% endif %}
+            {% else %}
+                ...
+            {% endif %}
         {% endfor %}
         
     {% endif %}
