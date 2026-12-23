@@ -1,9 +1,9 @@
 {% extends "_layout.html" %}
 {% block content %}
-    <h1>Sales for Selected Market</h1>
+    <h1>Sales for: {{ selected_market }} ({{ selected_value }})</h1>
     
     {% if sales %}
-        <p>Total Sales for {{ selected_market }}: {{ sales.total }}</p>
+        <p>Total Sales: {{ sales.total }}</p>
         {% for sale in sales %}
                 <span class="spanbold">{{ sale.marketdate }}</span>
                 <div class="row">

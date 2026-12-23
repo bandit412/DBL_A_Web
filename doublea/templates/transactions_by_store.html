@@ -1,9 +1,9 @@
 {% extends "_layout.html" %}
 {% block content %}
-    <h1>Purchases for Selected Store</h1>
+    <h1>Purchases for: {{ selected_store }} ({{ store_location }})</h1>
     
     {% if purchases %}
-        <p>Total Purchases for {{ selected_store }}: {{ purchases.total }}</p>
+        <p>Total Purchases: {{ purchases.total }}</p>
         {% for purchase in purchases %}
                 <span class="spanbold">{{ purchase.transactiondate }}</span>
                 <div class="row">
