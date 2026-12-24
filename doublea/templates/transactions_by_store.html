@@ -3,7 +3,7 @@
     <h1>Purchases for: {{ selected_store }} ({{ store_location }})</h1>
     
     {% if purchases %}
-        <p>Total Mumber of Purchases: {{ purchases.total }}</p>
+        <p>Total Mumber of Purchases: {{ purchases.count() }}</p>
         {% for purchase in purchases %}
                 <span class="spanbold">{{ purchase.transactiondate }}</span>
                 <div class="row">
@@ -27,18 +27,6 @@
                 </div>
   
         {% endfor %}
-
-        {% for page_num in purchases.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
-            {% if page_num %}
-                {% if purchases.page == page_num %}
-                    <a class="btn btn-info mb-4 text-white" href="{{ url_for('transactions.get_purchases', page=page_num) }}">{{ page_num }}</a>
-                {% else %}
-                    <a class="btn btn-outline-info mb-4" href="{{ url_for('transactions.get_purchases', page=page_num) }}">{{ page_num }}</a>
-                {% endif %}
-            {% else %}
-                ...
-            {% endif %}
-        {% endfor %}
-        
+    
     {% endif %}
 {% endblock content %}
